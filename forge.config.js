@@ -21,7 +21,7 @@ export default {
     },
     {
       name: '@electron-forge/maker-squirrel',
-      setupIcon: path.join(__dirname, 'build', `${iconTitle}.ico`)
+      config: { setupIcon: path.join(__dirname, 'build', `${iconTitle}.ico`) }
     }
   ],
   publishers: [
