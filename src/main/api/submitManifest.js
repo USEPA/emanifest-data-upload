@@ -1,5 +1,6 @@
 import apiClient from './apiClient.js';
 import { saveEndpoint } from './apiConstants.js';
+import log from 'electron-log/main.js';
 
 export async function submitRequestsToApi(payloads) {
     const responses = [];
@@ -11,8 +12,8 @@ export async function submitRequestsToApi(payloads) {
 }
 
 export async function submitToApi(manifest) {
-
     try {
+        log.info(`calling emanifest save api for manifestId: ${manifest.manifestId}`)
         const saveResponse = await apiClient.postForm(
             saveEndpoint,
             { manifest: JSON.stringify(manifest.payload) },
@@ -21,6 +22,7 @@ export async function submitToApi(manifest) {
                     'Content-Type': 'multipart/form-data'
                 }
             })
+        log.info(`emanifest save api was successful for manifestId: ${manifest.manifestId}`)
         return {
             manifestId: manifest.manifestId,
             result: 'Saved',
